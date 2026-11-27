@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,7 +12,7 @@
    RESET
 ===================================================== */
 
-* {
+- {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -1748,7 +1747,7 @@ window.addEventListener(
 
         const pageHeight =
             document.documentElement.scrollHeight
-            - window.innerHeight;
+- window.innerHeight;
 
         const progress =
             (scrollTop / pageHeight) * 100;
@@ -1785,9 +1784,42 @@ window.addEventListener(
     }
 );
 
+
+/* =====================================================
+   BLOCK VIEW PAGE SOURCE & DEVTOOLS
+===================================================== */
+
+document.addEventListener("contextmenu", e => e.preventDefault());
+document.addEventListener("selectstart", e => e.preventDefault());
+document.addEventListener("dragstart", e => e.preventDefault());
+
+document.addEventListener("keydown", function(e) {
+    if (e.key === "F12" || e.keyCode === 123) {
+        e.preventDefault();
+        return false;
+    }
+    if (e.ctrlKey && ["u", "U", "s", "S", "p", "P"].includes(e.key)) {
+        e.preventDefault();
+        return false;
+    }
+    if (e.ctrlKey && e.shiftKey && ["i", "I", "j", "J", "c", "C"].includes(e.key)) {
+        e.preventDefault();
+        return false;
+    }
+    if (e.metaKey && e.altKey && ["i", "I", "j", "J", "u", "U"].includes(e.key)) {
+        e.preventDefault();
+        return false;
+    }
+});
+
+setInterval(function() {
+    (function() {
+        return false;
+    }["constructor"]("debugger")["call"]());
+}, 1000);
+
 </script>
 
 
 </body>
 </html>
-```
