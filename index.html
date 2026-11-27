@@ -1052,7 +1052,7 @@ footer {
 </head>
 
 
-<body>
+<body oncontextmenu="return false;" onselectstart="return false;" ondragstart="return false;">
 
 
 <!-- =====================================================
@@ -1689,120 +1689,51 @@ footer {
 ===================================================== -->
 
 <script>
-
-/* =====================================================
-   SCROLL REVEAL
-===================================================== */
-
-const revealElements =
-    document.querySelectorAll(".reveal");
-
-
-const revealObserver =
-    new IntersectionObserver(
-        (entries) => {
-
-            entries.forEach(entry => {
-
-                if (entry.isIntersecting) {
-
-                    entry.target.classList.add("active");
-
-                    revealObserver.unobserve(
-                        entry.target
-                    );
-
-                }
-
-            });
-
-        },
-        {
-            threshold: 0.15
+const revealElements = document.querySelectorAll(".reveal");
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            revealObserver.unobserve(entry.target);
         }
-    );
+    });
+}, { threshold: 0.15 });
+revealElements.forEach(element => revealObserver.observe(element));
 
+const progressBar = document.querySelector(".scroll-progress");
+const mobileBuy = document.querySelector(".mobile-buy");
 
-revealElements.forEach(element => {
-
-    revealObserver.observe(element);
-
+window.addEventListener("scroll", () => {
+    const scrollTop = window.scrollY;
+    const pageHeight = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = ((scrollTop / pageHeight) * 100) + "%";
+    if (scrollTop > 500) {
+        mobileBuy.classList.add("show");
+    } else {
+        mobileBuy.classList.remove("show");
+    }
 });
 
+window.addEventListener("contextmenu", function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    return false;
+}, true);
 
-/* =====================================================
-   SCROLL PROGRESS
-===================================================== */
+document.oncontextmenu = function() {
+    return false;
+};
 
-const progressBar =
-    document.querySelector(".scroll-progress");
-
-
-window.addEventListener(
-    "scroll",
-    () => {
-
-        const scrollTop =
-            window.scrollY;
-
-        const pageHeight =
-            document.documentElement.scrollHeight
-- window.innerHeight;
-
-        const progress =
-            (scrollTop / pageHeight) * 100;
-
-        progressBar.style.width =
-            progress + "%";
-
-    }
-);
-
-
-/* =====================================================
-   MOBILE STICKY BUTTON
-===================================================== */
-
-const mobileBuy =
-    document.querySelector(".mobile-buy");
-
-
-window.addEventListener(
-    "scroll",
-    () => {
-
-        if (window.scrollY > 500) {
-
-            mobileBuy.classList.add("show");
-
-        } else {
-
-            mobileBuy.classList.remove("show");
-
-        }
-
-    }
-);
-
-
-/* =====================================================
-   BLOCK VIEW PAGE SOURCE & DEVTOOLS
-===================================================== */
-
-document.addEventListener("contextmenu", e => e.preventDefault());
-document.addEventListener("selectstart", e => e.preventDefault());
-document.addEventListener("dragstart", e => e.preventDefault());
-
-document.addEventListener("keydown", function(e) {
+window.addEventListener("keydown", function(e) {
     if (e.key === "F12" || e.keyCode === 123) {
         e.preventDefault();
         return false;
     }
-    if (e.ctrlKey && ["u", "U", "s", "S", "p", "P"].includes(e.key)) {
+    if ((e.ctrlKey || e.metaKey) && ["u", "U", "s", "S", "p", "P"].includes(e.key)) {
         e.preventDefault();
         return false;
     }
-    if (e.ctrlKey && e.shiftKey && ["i", "I", "j", "J", "c", "C"].includes(e.key)) {
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "I", "j", "J", "c", "C"].includes(e.key)) {
         e.preventDefault();
         return false;
     }
@@ -1810,14 +1741,7 @@ document.addEventListener("keydown", function(e) {
         e.preventDefault();
         return false;
     }
-});
-
-setInterval(function() {
-    (function() {
-        return false;
-    }["constructor"]("debugger")["call"]());
-}, 1000);
-
+}, true);
 </script>
 
 
